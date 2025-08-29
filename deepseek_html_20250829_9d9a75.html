@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Interaktif - Not Balok</title>
+  <style>
+    :root {
+      --primary: #4a90e2;
+      --primary-dark: #357abd;
+      --secondary: #ff6b6b;
+      --accent: #6b48ff;
+      --light: #f5f5f5;
+      --dark: #333;
+      --success: #4caf50;
+      --warning: #ff9800;
+      --error: #f44336;
+      --staff-color: #f9f3e0;
+      --staff-border: #8a5a2d;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+    
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .nav-container {
+      background: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-tabs {
+      display: flex;
+      list-style: none;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }
+    
+    .nav-tabs li {
+      flex: 1;
+      min-width: 120px;
+    }
+    
+    .nav-tabs button {
+      width: 100%;
+      padding: 15px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .nav-tabs button:hover {
+      background: #f0f0f0;
+    }
+    
+    .nav-tabs button.active {
+      border-bottom: 3px solid var(--primary);
+      color: var(--primary);
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .content-section {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      display: none;
+    }
+    
+    .content-section.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--light);
+      padding-bottom: 10px;
+    }
+    
+    h3 {
+      color: var(--primary-dark);
+      margin: 15px 0 10px;
+    }
+    
+    p {
+      margin-bottom: 15px;
+    }
+    
+    .staff-container {
+      position: relative;
+      margin: 30px auto;
+      width: 100%;
+      max-width: 600px;
+      height: 180px;
+      background: var(--staff-color);
+      border: 2px solid var(--staff-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .staff {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      height: 120px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Music-staff.svg') no-repeat center;
+      background-size: contain;
+    }
+    
+    .note {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: black;
+      border-radius: 50%;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: all 0.2s ease;
+    }
+    
+    .note:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    .note-info {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px auto;
+      max-width: 500px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+    
+    .note-info.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .quiz-container {
+      text-align: center;
+    }
+    
+    .question-container {
+      margin: 20px 0;
+    }
+    
+    .options {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    }
+    
+    button.option {
+      min-width: 100px;
+    }
+    
+    button.correct {
+      background: var(--success);
+    }
+    
+    button.incorrect {
+      background: var(--error);
+    }
+    
+    .feedback {
+      font-weight: bold;
+      margin: 15px 0;
+      min-height: 24px;
+    }
+    
+    .score-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .score {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    
+    .note-details {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .note-name {
+      font-weight: bold;
+      font-size: 20px;
+      color: var(--accent);
+    }
+    
+    .note-position {
+      color: var(--dark);
+      font-style: italic;
+    }
+    
+    .materi-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .materi-card {
+      background: #f9f9f9;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+    
+    .materi-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .materi-card h3 .icon {
+      font-size: 24px;
+    }
+    
+    .important-term {
+      background: #fff9e6;
+      border-left: 4px solid var(--warning);
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .note-values {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .note-value {
+      text-align: center;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .note-value .symbol {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    
+    /* Gaya untuk bagian video */
+    .video-section {
+      margin: 30px 0;
+    }
+    
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* Aspect ratio 16:9 */
+      height: 0;
+      margin: 20px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .video-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .video-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .video-thumbnail {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      background-color: #f0f0f0;
+      overflow: hidden;
+    }
+    
+    .video-thumbnail img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .play-button:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    
+    .play-button::before {
+      content: '';
+      border-style: solid;
+      border-width: 10px 0 10px 16px;
+      border-color: transparent transparent transparent var(--primary);
+      margin-left: 4px;
+    }
+    
+    .video-info {
+      padding: 15px;
+    }
+    
+    .video-info h4 {
+      margin: 0 0 10px;
+      color: var(--dark);
+    }
+    
+    .video-info p {
+      color: #666;
+      font-size: 14px;
+      margin: 0;
+    }
+    
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .video-modal.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .modal-content {
+      width: 80%;
+      max-width: 900px;
+      background: black;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .content-section {
+        padding: 20px;
+      }
+      
+      .materi-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .staff-container {
+        height: 150px;
+      }
+      
+      .staff {
+        height: 100px;
+      }
+      
+      .options {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      button.option {
+        width: 100%;
+        max-width: 200px;
+      }
+      
+      .note-values {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎼 Media Pembelajaran Interaktif: Not Balok (Fase E)</h1>
+  </header>
+  
+  <div class="nav-container">
+    <ul class="nav-tabs">
+      <li><button class="nav-btn active" data-target="pengenalan">Pengenalan</button></li>
+      <li><button class="nav-btn" data-target="materi">Materi</button></li>
+      <li><button class="nav-btn" data-target="video">Video</button></li>
+      <li><button class="nav-btn" data-target="interaktif">Interaktif</button></li>
+      <li><button class="nav-btn" data-target="kuis">Kuis</button></li>
+    </ul>
+  </div>
+  
+  <div class="container">
+    <!-- Section 1: Pengenalan -->
+    <section id="pengenalan" class="content-section active">
+      <h2>Pengenalan Not Balok</h2>
+      <p>Selamat datang di media pembelajaran interaktif tentang not balok! Materi ini dirancang untuk membantu Anda memahami dasar-dasar notasi musik dalam bentuk not balok.</p>
+      
+      <div class="staff-container">
+        <div class="staff">
+          <!-- Not-not pada garis dan spasi -->
+          <div class="note" style="top: 50%; left: 20%;" data-note="Sol" data-position="Garis ke-2"></div>
+          <div class="note" style="top: 60%; left: 30%;" data-note="Fa" data-position="Spasi ke-1"></div>
+          <div class="note" style="top: 40%; left: 40%;" data-note="La" data-position="Spasi ke-2"></div>
+          <div class="note" style="top: 30%; left: 50%;" data-note="Si" data-position="Garis ke-3"></div>
+          <div class="note" style="top: 70%; left: 60%;" data-note="Mi" data-position="Garis ke-1"></div>
+          <div class="note" style="top: 20%; left: 70%;" data-note="Do" data-position="Garis tambah bawah"></div>
+          <div class="note" style="top: 80%; left: 80%;" data-note="Re" data-position="Garis tambah atas"></div>
+        </div>
+      </div>
+      
+      <div class="note-info" id="noteInfo">
+        <h3>Informasi Not</h3>
+        <div class="note-details">
+          <span class="note-name" id="noteName">-</span>
+          <span class="note-position" id="notePosition">-</span>
+        </div>
+        <p id="noteDescription">Klik pada not untuk melihat informasi lengkapnya.</p>
+      </div>
+      
+      <p>Not balok adalah simbol dalam notasi musik yang menunjukkan pitch (nada) dan durasi suatu bunyi. Not balok dituliskan pada paranada, yang terdiri dari lima garis dan empat spasi.</p>
+      
+      <div class="important-term">
+        <h3>🎵 Mengapa Belajar Not Balok?</h3>
+        <p>Not balok adalah bahasa universal musik. Dengan memahami not balok, Anda dapat:</p>
+        <ul>
+          <li>Membaca dan memainkan musik dari partitur</li>
+          <li>Menuliskan ide musik Anda sendiri</li>
+          <li>Berkomunikasi dengan musisi lain di seluruh dunia</li>
+          <li>Memahami struktur dan teori musik dengan lebih baik</li>
+        </ul>
+      </div>
+    </section>
+    
+    <!-- Section 2: Materi -->
+    <section id="materi" class="content-section">
+      <h2>Materi Pembelajaran Not Balok</h2>
+      
+      <div class="materi-content">
+        <div class="materi-card">
+          <h3><span class="icon">🎼</span> Paranada</h3>
+          <p>Paranada (staff) adalah lima garis horizontal dan empat spasi yang menjadi tempat not ditulis. Setiap garis dan spasi mewakili nada yang berbeda.</p>
+          <p>Not dapat ditulis pada garis, spasi, atau di luar paranada dengan menggunakan garis bantu (ledger lines).</p>
+        </div>
+        
+        <div class="materi-card">
+          <h3><span class="icon">🔤</span> Nama Not</h3>
+          <p>Dalam notasi musik, not dinamai dengan 7 huruf pertama alfabet: <strong>A, B, C, D, E, F, G</strong>.</p>
+          <p>Dalam sistem solmisasi, not diberi nama: <strong>Do, Re, Mi, Fa, Sol, La, Si</strong>.</p>
+          <p>Posisi not pada paranada menentukan nadanya. Semakin tinggi posisi not, semakin tinggi nadanya.</p>
+        </div>
+        
+        <div class="materi-card">
+          <h3><span class="icon">🗝️</span> Kunci</h3>
+          <p>Kunci (clef) adalah simbol yang diletakkan di awal paranada untuk menentukan nada dari garis dan spasi.</p>
+          <p>Jenis kunci utama:</p>
+          <ul>
+            <li><strong>Kunci G</strong> (Treble Clef): Untuk nada tinggi</li>
+            <li><strong>Kunci F</strong> (Bass Clef): Untuk nada rendah</li>
+            <li><strong>Kunci C</strong> (Alto/Tenor Clef): Untuk nada medium</li>
+          </ul>
+        </div>
+        
+        <div class="materi-card">
+          <h3><span class="icon">⏱️</span> Nilai Not</h3>
+          <p>Nilai not menunjukkan berapa lama not tersebut harus dibunyikan. Berikut adalah nilai-nilai not dasar:</p>
+          <div class="note-values">
+            <div class="note-value">
+              <div class="symbol">𝅝</div>
+              <div>Not Penuh (4 ketuk)</div>
+            </div>
+            <div class="note-value">
+              <div class="symbol">𝅗𝅥</div>
+              <div>Not Setengah (2 ketuk)</div>
+            </div>
+            <div class="note-value">
+              <div class="symbol">𝅘𝅥</div>
+              <div>Not Seperempat (1 ketuk)</div>
+            </div>
+            <div class="note-value">
+              <div class="symbol">𝅘𝅥𝅮</div>
+              <div>Not Seperdelapan (1/2 ketuk)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <h3>Garis dan Spasi pada Paranada</h3>
+      <p>Pada paranada dengan kunci G, not pada garis dan spasi memiliki nama sebagai berikut:</p>
+      
+      <div class="staff-container">
+        <div class="staff">
+          <div class="note" style="top: 10%; left: 10%;" data-note="Mi" data-position="Garis ke-1"></div>
+          <div class="note" style="top: 20%; left: 20%;" data-note="Sol" data-position="Garis ke-2"></div>
+          <div class="note" style="top: 30%; left: 30%;" data-note="Si" data-position="Garis ke-3"></div>
+          <div class="note" style="top: 40%; left: 40%;" data-note="Re" data-position="Garis ke-4"></div>
+          <div class="note" style="top: 50%; left: 50%;" data-note="Fa" data-position="Garis ke-5"></div>
+          <div class="note" style="top: 60%; left: 60%;" data-note="La" data-position="Spasi ke-4"></div>
+          <div class="note" style="top: 70%; left: 70%;" data-note="Do" data-position="Spasi ke-3"></div>
+          <div class="note" style="top: 80%; left: 80%;" data-note="Mi" data-position="Spasi ke-2"></div>
+          <div class="note" style="top: 90%; left: 90%;" data-note="Sol" data-position="Spasi ke-1"></div>
+        </div>
+      </div>
+      
+      <div class="important-term">
+        <h3>💡 Tips Mengingat Not pada Garis dan Spasi</h3>
+        <p><strong>Garis pada Kunci G</strong>: Every Good Boy Does Fine (E, G, B, D, F)</p>
+        <p><strong>Spasi pada Kunci G</strong>: FACE (F, A, C, E)</p>
+        <p><strong>Garis pada Kunci F</strong>: Good Boys Do Fine Always (G, B, D, F, A)</p>
+        <p><strong>Spasi pada Kunci F</strong>: All Cows Eat Grass (A, C, E, G)</p>
+      </div>
+    </section>
+    
+    <!-- Section 3: Video -->
+    <section id="video" class="content-section">
+      <h2>Video Pembelajaran Not Balok</h2>
+      <p>Belajar not balok akan lebih mudah dengan video pembelajaran berikut. Tonton video-video ini untuk memahami konsep not balok dengan lebih baik.</p>
+      
+      <div class="video-section">
+        <h3>Video Utama: Pengenalan Not Balok</h3>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/ihgNa6oF0W0" title="Pengenalan Not Balok" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p>Video ini menjelaskan dasar-dasar not balok, termasuk pengenalan paranada, kunci, dan nilai not.</p>
+      </div>
+      
+      <h3>Video Pembelajaran Lainnya</h3>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-thumbnail" data-video="fJ5iEs30I4I">
+            <img src="https://img.youtube.com/vi/fJ5iEs30I4I/maxresdefault.jpg" alt="Cara Mudah Membaca Not Balok">
+            <div class="play-button"></div>
+          </div>
+          <div class="video-info">
+            <h4>Cara Mudah Membaca Not Balok</h4>
+            <p>Video tutorial untuk pemula yang ingin belajar membaca not balok dengan mudah dan menyenangkan.</p>
+          </div>
+        </div>
+        
+        <div class="video-card">
+          <div class="video-thumbnail" data-video="v6L_cQfVXLU">
+            <img src="https://img.youtube.com/vi/v6L_cQfVXLU/maxresdefault.jpg" alt="Memahami Nilai Not dan Istirahat">
+            <div class="play-button"></div>
+          </div>
+          <div class="video-info">
+            <h4>Memahami Nilai Not dan Istirahat</h4>
+            <p>Penjelasan lengkap tentang nilai not, tanda istirahat, dan cara menghitung ketukan dalam musik.</p>
+          </div>
+        </div>
+        
+        <div class="video-card">
+          <div class="video-thumbnail" data-video="U3L7bkSScCc">
+            <img src="https://img.youtube.com/vi/U3L7bkSScCc/maxresdefault.jpg" alt="Kunci G dan Kunci F">
+            <div class="play-button"></div>
+          </div>
+          <div class="video-info">
+            <h4>Kunci G (Treble) dan Kunci F (Bass)</h4>
+            <p>Perbedaan antara kunci G dan kunci F, serta cara membaca not pada kedua kunci tersebut.</p>
+          </div>
+        </div>
+        
+        <div class="video-card">
+          <div class="video-thumbnail" data-video="R2TDsHPo4LY">
+            <img src="https://img.youtube.com/vi/R2TDsHPo4LY/maxresdefault.jpg" alt="Latihan Membaca Not Balok">
+            <div class="play-button"></div>
+          </div>
+          <div class="video-info">
+            <h4>Latihan Membaca Not Balok</h4>
+            <p>Video interaktif untuk melatih kemampuan membaca not balok dengan contoh-contoh praktis.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="important-term">
+        <h3>🎬 Tips Belajar dengan Video</h3>
+        <p>Agar pembelajaran melalui video lebih efektif:</p>
+        <ul>
+          <li>Tonton video secara fokus tanpa gangguan</li>
+          <li>Jeda video dan praktikkan apa yang diajarkan</li>
+          <li>Ulangi bagian yang belum dipahami</li>
+          <li>Gunakan fitur kecepatan pemutaran sesuai kebutuhan</li>
+          <li>Buat catatan penting selama menonton video</li>
+        </ul>
+      </div>
+    </section>
+    
+    <!-- Section 4: Interaktif -->
+    <section id="interaktif" class="content-section">
+      <h2>Belajar Interaktif Not Balok</h2>
+      <p>Gunakan bagian interaktif ini untuk mengenal not balok dengan lebih baik. Klik pada not untuk mengetahui namanya dan posisinya pada paranada.</p>
+      
+      <div class="staff-container">
+        <div class="staff">
+          <div class="note" style="top: 10%; left: 10%;" data-note="Mi" data-position="Garis ke-1" data-desc="Not Mi berada pada garis pertama paranada. Dalam kunci G, garis-garis dari bawah ke atas adalah: Mi, Sol, Si, Re, Fa."></div>
+          <div class="note" style="top: 20%; left: 20%;" data-note="Sol" data-position="Garis ke-2" data-desc="Not Sol berada pada garis kedua paranada. Ingat kalimat 'Every Good Boy Does Fine' untuk mengingat garis-garis pada kunci G: Mi(E), Sol(G), Si(B), Re(D), Fa(F)."></div>
+          <div class="note" style="top: 30%; left: 30%;" data-note="Si" data-position="Garis ke-3" data-desc="Not Si berada pada garis ketiga paranada. Garis ini berada tepat di tengah paranada. Dalam sistem huruf, not Si disebut juga B."></div>
+          <div class="note" style="top: 40%; left: 40%;" data-note="Re" data-position="Garis ke-4" data-desc="Not Re berada pada garis keempat paranada. Dalam kunci G, garis keempat adalah Re (D)."></div>
+          <div class="note" style="top: 50%; left: 50%;" data-note="Fa" data-position="Garis ke-5" data-desc="Not Fa berada pada garis kelima paranada. Ini adalah garis teratas pada paranada standar. Dalam kunci G, garis kelima adalah Fa (F)."></div>
+          <div class="note" style="top: 60%; left: 60%;" data-note="La" data-position="Spasi ke-4" data-desc="Not La berada pada spasi keempat (paling atas). Spasi-spasi pada kunci G dari bawah ke atas adalah: Fa(F), La(A), Do(C), Mi(E)."></div>
+          <div class="note" style="top: 70%; left: 70%;" data-note="Do" data-position="Spasi ke-3" data-desc="Not Do berada pada spasi ketiga. Ingat kata 'FACE' untuk mengingat spasi-spasi pada kunci G: Fa(F), La(A), Do(C), Mi(E)."></div>
+          <div class="note" style="top: 80%; left: 80%;" data-note="Mi" data-position="Spasi ke-2" data-desc="Not Mi berada pada spasi kedua. Spasi ini berada di antara garis kedua dan ketiga."></div>
+          <div class="note" style="top: 90%; left: 90%;" data-note="Sol" data-position="Spasi ke-1" data-desc="Not Sol berada pada spasi pertama (paling bawah). Spasi ini berada di antara garis pertama dan kedua."></div>
+        </div>
+      </div>
+      
+      <div class="note-info" id="interactiveNoteInfo">
+        <h3>Informasi Not</h3>
+        <div class="note-details">
+          <span class="note-name" id="interactiveNoteName">-</span>
+          <span class="note-position" id="interactiveNotePosition">-</span>
+        </div>
+        <p id="interactiveNoteDescription">Klik pada not untuk melihat informasi lengkapnya.</p>
+      </div>
+      
+      <div class="important-term">
+        <h3>🧠 Latihan Mandiri</h3>
+        <p>Coba tutup bagian informasi not dan tebak nama not yang muncul. Setelah menebak, klik pada not untuk memeriksa jawaban Anda.</p>
+        <p>Ulangi latihan ini sampai Anda dapat mengenali not-not tersebut dengan cepat tanpa harus melihat informasi.</p>
+      </div>
+    </section>
+    
+    <!-- Section 5: Kuis -->
+    <section id="kuis" class="content-section">
+      <div class="quiz-container">
+        <h2>Kuis: Tebak Nama Not</h2>
+        <p>Uji pengetahuanmu tentang not balok dengan kuis interaktif ini!</p>
+        
+        <div class="question-container">
+          <p id="question">Not apakah yang ditunjukkan di bawah ini? (Soal 1 dari 7)</p>
+          <div class="staff-container" style="height: 140px;">
+            <div class="staff">
+              <div class="note" id="quizNote" style="top: 50%; left: 50%;"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="options">
+          <button class="option" onclick="checkAnswer('Do')">Do</button>
+          <button class="option" onclick="checkAnswer('Re')">Re</button>
+          <button class="option" onclick="checkAnswer('Mi')">Mi</button>
+          <button class="option" onclick="checkAnswer('Fa')">Fa</button>
+          <button class="option" onclick="checkAnswer('Sol')">Sol</button>
+          <button class="option" onclick="checkAnswer('La')">La</button>
+          <button class="option" onclick="checkAnswer('Si')">Si</button>
+        </div>
+        
+        <div class="feedback" id="feedback"></div>
+        
+        <div class="score-container">
+          <span>Skor: </span>
+          <span class="score" id="score">0</span>
+        </div>
+        
+        <div class="navigation">
+          <button id="prevBtn" onclick="prevQuestion()">Soal Sebelumnya</button>
+          <button id="nextBtn" onclick="nextQuestion()">Soal Selanjutnya</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal untuk video -->
+  <div class="video-modal" id="videoModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">×</button>
+      <div class="video-container">
+        <iframe id="modalVideo" src="" title="Video Pembelajaran" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data untuk not dan kuis
+    const notes = [
+      { name: "Do", position: "Garis tambah bawah", top: 90, left: 20, description: "Not Do berada pada garis tambah di bawah paranada." },
+      { name: "Re", position: "Garis tambah atas", top: 80, left: 30, description: "Not Re berada pada spasi antara garis tambah bawah dan garis pertama." },
+      { name: "Mi", position: "Garis ke-1", top: 70, left: 40, description: "Not Mi berada pada garis pertama paranada." },
+      { name: "Fa", position: "Spasi ke-1", top: 60, left: 50, description: "Not Fa berada pada spasi pertama paranada (antara garis 1 dan 2)." },
+      { name: "Sol", position: "Garis ke-2", top: 50, left: 60, description: "Not Sol berada pada garis kedua paranada." },
+      { name: "La", position: "Spasi ke-2", top: 40, left: 70, description: "Not La berada pada spasi kedua paranada (antara garis 2 dan 3)." },
+      { name: "Si", position: "Garis ke-3", top: 30, left: 80, description: "Not Si berada pada garis ketiga paranada." }
+    ];
+    
+    const quizQuestions = [
+      { note: "Do", top: 90, left: 50 },
+      { note: "Re", top: 80, left: 50 },
+      { note: "Mi", top: 70, left: 50 },
+      { note: "Fa", top: 60, left: 50 },
+      { note: "Sol", top: 50, left: 50 },
+      { note: "La", top: 40, left: 50 },
+      { note: "Si", top: 30, left: 50 }
+    ];
+    
+    // Variabel state
+    let currentQuestion = 0;
+    let score = 0;
+    let selectedOption = null;
+    
+    // Elemen DOM
+    const noteInfo = document.getElementById('noteInfo');
+    const noteName = document.getElementById('noteName');
+    const notePosition = document.getElementById('notePosition');
+    const noteDescription = document.getElementById('noteDescription');
+    
+    const interactiveNoteInfo = document.getElementById('interactiveNoteInfo');
+    const interactiveNoteName = document.getElementById('interactiveNoteName');
+    const interactiveNotePosition = document.getElementById('interactiveNotePosition');
+    const interactiveNoteDescription = document.getElementById('interactiveNoteDescription');
+    
+    const quizNote = document.getElementById('quizNote');
+    const feedback = document.getElementById('feedback');
+    const scoreDisplay = document.getElementById('score');
+    const questionText = document.getElementById('question');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const contentSections = document.querySelectorAll('.content-section');
+    
+    // Elemen untuk video
+    const videoModal = document.getElementById('videoModal');
+    const modalVideo = document.getElementById('modalVideo');
+    const closeModal = document.getElementById('closeModal');
+    const videoThumbnails = document.querySelectorAll('.video-thumbnail');
+    
+    // Inisialisasi
+    document.addEventListener('DOMContentLoaded', function() {
+      // Setup event listeners untuk not
+      document.querySelectorAll('.note').forEach(note => {
+        note.addEventListener('click', showNoteInfo);
+      });
+      
+      // Setup navigasi tab
+      navButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const target = this.getAttribute('data-target');
+          
+          // Update active tab
+          navButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Show target section
+          contentSections.forEach(section => section.classList.remove('active'));
+          document.getElementById(target).classList.add('active');
+        });
+      });
+      
+      // Setup event listeners untuk video
+      videoThumbnails.forEach(thumbnail => {
+        thumbnail.addEventListener('click', function() {
+          const videoId = this.getAttribute('data-video');
+          modalVideo.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+          videoModal.classList.add('active');
+        });
+      });
+      
+      closeModal.addEventListener('click', function() {
+        videoModal.classList.remove('active');
+        modalVideo.src = '';
+      });
+      
+      videoModal.addEventListener('click', function(e) {
+        if (e.target === videoModal) {
+          videoModal.classList.remove('active');
+          modalVideo.src = '';
+        }
+      });
+      
+      // Setup kuis pertama
+      loadQuestion(currentQuestion);
+      updateNavigationButtons();
+    });
+    
+    // Fungsi untuk menampilkan informasi not
+    function showNoteInfo(event) {
+      const note = event.target;
+      const name = note.getAttribute('data-note');
+      const position = note.getAttribute('data-position');
+      const description = note.getAttribute('data-desc') || "Tidak ada deskripsi tersedia.";
+      
+      // Tentukan info not mana yang akan diperbarui berdasarkan section aktif
+      if (document.getElementById('interaktif').classList.contains('active')) {
+        interactiveNoteName.textContent = name;
+        interactiveNotePosition.textContent = `(${position})`;
+        interactiveNoteDescription.textContent = description;
+        interactiveNoteInfo.classList.add('show');
+      } else {
+        noteName.textContent = name;
+        notePosition.textContent = `(${position})`;
+        noteDescription.textContent = description;
+        noteInfo.classList.add('show');
+      }
+    }
+    
+    // Fungsi untuk memuat pertanyaan kuis
+    function loadQuestion(index) {
+      const question = quizQuestions[index];
+      quizNote.style.top = `${question.top}%`;
+      quizNote.style.left = `${question.left}%`;
+      quizNote.setAttribute('data-note', question.note);
+      
+      questionText.textContent = `Not apakah yang ditunjukkan di bawah ini? (Soal ${index + 1} dari ${quizQuestions.length})`;
+      
+      // Reset feedback dan tombol
+      feedback.textContent = '';
+      feedback.className = 'feedback';
+      
+      document.querySelectorAll('.option').forEach(btn => {
+        btn.className = 'option';
+      });
+    }
+    
+    // Fungsi untuk memeriksa jawaban kuis
+    function checkAnswer(answer) {
+      const correctAnswer = quizQuestions[currentQuestion].note;
+      selectedOption = answer;
+      
+      if (answer === correctAnswer) {
+        feedback.textContent = "✅ Benar! Itu adalah not " + correctAnswer;
+        feedback.style.color = 'var(--success)';
+        score++;
+        scoreDisplay.textContent = score;
+        
+        // Tandai tombol yang benar
+        document.querySelectorAll('.option').forEach(btn => {
+          if (btn.textContent === correctAnswer) {
+            btn.classList.add('correct');
+          }
+        });
+      } else {
+        feedback.textContent = "❌ Salah! Itu bukan not " + answer + ". Jawaban yang benar: " + correctAnswer;
+        feedback.style.color = 'var(--error)';
+        
+        // Tandai tombol yang salah dan yang benar
+        document.querySelectorAll('.option').forEach(btn => {
+          if (btn.textContent === answer) {
+            btn.classList.add('incorrect');
+          }
+          if (btn.textContent === correctAnswer) {
+            btn.classList.add('correct');
+          }
+        });
+      }
+    }
+    
+    // Fungsi untuk beralih ke pertanyaan berikutnya
+    function nextQuestion() {
+      if (currentQuestion < quizQuestions.length - 1) {
+        currentQuestion++;
+        loadQuestion(currentQuestion);
+        updateNavigationButtons();
+      }
+    }
+    
+    // Fungsi untuk kembali ke pertanyaan sebelumnya
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion(currentQuestion);
+        updateNavigationButtons();
+      }
+    }
+    
+    // Fungsi untuk memperbarui status tombol navigasi
+    function updateNavigationButtons() {
+      prevBtn.disabled = currentQuestion === 0;
+      nextBtn.disabled = currentQuestion === quizQuestions.length - 1;
+      
+      if (nextBtn.disabled) {
+        nextBtn.textContent = "Selesai";
+      } else {
+        nextBtn.textContent = "Soal Selanjutnya";
+      }
+    }
+  </script>
+</body>
+</html>
